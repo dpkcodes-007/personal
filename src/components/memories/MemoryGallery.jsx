@@ -65,32 +65,16 @@ function ScrapbookDecor() {
 ================================================================ */
 function MemoryCard({ item, index, onOpen, reduced }) {
   const isPlaceholder = !item.src
-  const entryDelay = reduced ? 0 : 0.45 + index * 0.28
-  const startTilt = index % 2 === 0 ? -5 : 5
 
   return (
-    <motion.article
-      className={`mg-card mg-card--${item.size}`}
-      initial={
-        reduced
-          ? { opacity: 1 }
-          : { opacity: 0, y: 40, scale: 0.9, rotate: startTilt, filter: 'blur(4px)' }
-      }
-      animate={{ opacity: 1, y: 0, scale: 1, rotate: 0, filter: 'blur(0px)' }}
-      transition={{
-        duration: 0.85,
-        delay: entryDelay,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-    >
+    <article className={`mg-card mg-card--${item.size}`}>
       <motion.button
         type="button"
         className="mg-polaroid"
         style={{ '--card-rotate': `${item.rotate}deg` }}
         onClick={() => onOpen(index)}
-        whileHover={reduced ? undefined : { y: -8, scale: 1.025, rotate: 0 }}
-        whileTap={reduced ? undefined : { scale: 0.97 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+        whileHover={reduced ? undefined : { y: -4, rotate: item.rotate * 0.4 }}
+        whileTap={reduced ? undefined : { scale: 0.98 }}
         aria-label={
           isPlaceholder
             ? `Open photo placeholder ${index + 1}`
@@ -102,15 +86,12 @@ function MemoryCard({ item, index, onOpen, reduced }) {
 
         <div className={`mg-photo-frame mg-photo-frame--${item.aspect}`}>
           {item.src ? (
-            <motion.img
+            <img
               src={item.src}
               alt={item.alt || `Memory ${index + 1}`}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               className="mg-photo"
-              initial={reduced ? undefined : { scale: 1.08 }}
-              animate={reduced ? undefined : { scale: 1 }}
-              transition={{ duration: 1.1, delay: entryDelay + 0.1, ease: [0.16, 1, 0.3, 1] }}
             />
           ) : (
             <div className="mg-placeholder">
@@ -133,7 +114,7 @@ function MemoryCard({ item, index, onOpen, reduced }) {
           )}
         </div>
       </motion.button>
-    </motion.article>
+    </article>
   )
 }
 

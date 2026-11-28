@@ -536,28 +536,38 @@ export default function CakeCelebration({ onContinue }) {
       return
     }
 
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false,
-        },
-      })
-      micStreamRef.current = stream
+    const AudioCtx = window.AudioContext || window.webkitAudioContext
+    if (!AudioCtx) {
+      setMicStatus('unsupported')
+      return
+    }
 
-      const AudioCtx = window.AudioContext || window.webkitAudioContext
-      if (!AudioCtx) {
-        stopMicrophone()
-        setMicStatus('unsupported')
-        return
+    let ctx
+    try {
+      // Create & resume AudioContext synchronously inside user tap (required for iOS Safari)
+      ctx = new AudioCtx()
+      audioCtxRef.current = ctx
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {})
       }
 
-      const ctx = new AudioCtx()
+      let stream
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: true,
+          },
+        })
+      } catch {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      }
+      micStreamRef.current = stream
+
       if (ctx.state === 'suspended') {
         await ctx.resume()
       }
-      audioCtxRef.current = ctx
 
       const source = ctx.createMediaStreamSource(stream)
       const analyser = ctx.createAnalyser()
@@ -566,6 +576,8 @@ export default function CakeCelebration({ onContinue }) {
 
       const data = new Uint8Array(analyser.fftSize)
       blowFramesRef.current = 0
+      let baseline = 0.012
+      let warmupFrames = 0
       setMicStatus('listening')
 
       const detectBlow = () => {
@@ -579,14 +591,21 @@ export default function CakeCelebration({ onContinue }) {
         }
         const rms = Math.sqrt(sumSquares / data.length)
 
-        if (rms > 0.085) {
-          blowFramesRef.current += 1
-          if (blowFramesRef.current >= 3) {
-            extinguishCandles()
-            return
-          }
+        if (warmupFrames < 8) {
+          baseline = warmupFrames === 0 ? rms : baseline * 0.7 + rms * 0.3
+          warmupFrames += 1
         } else {
-          blowFramesRef.current = Math.max(0, blowFramesRef.current - 1)
+          const threshold = Math.max(0.032, Math.min(0.09, baseline * 2.3))
+          if (rms > threshold) {
+            blowFramesRef.current += rms > 0.085 ? 2 : 1
+            if (blowFramesRef.current >= 2) {
+              extinguishCandles()
+              return
+            }
+          } else {
+            baseline = baseline * 0.96 + rms * 0.04
+            blowFramesRef.current = Math.max(0, blowFramesRef.current - 1)
+          }
         }
 
         rafRef.current = requestAnimationFrame(detectBlow)
@@ -594,6 +613,10 @@ export default function CakeCelebration({ onContinue }) {
 
       rafRef.current = requestAnimationFrame(detectBlow)
     } catch {
+      if (ctx && ctx.state !== 'closed' && audioCtxRef.current === ctx) {
+        ctx.close().catch(() => {})
+        audioCtxRef.current = null
+      }
       stopMicrophone()
       setMicStatus('denied')
     }
