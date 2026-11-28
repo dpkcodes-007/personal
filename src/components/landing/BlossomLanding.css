@@ -1,0 +1,293 @@
+/* ================================================================
+   BLOSSOM LANDING — Styles
+   The opening screen. Mobile-first. No Tailwind. Pure CSS.
+================================================================ */
+
+/* ── Root container ─────────────────────────────────────────── */
+
+.bl-root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;        /* dynamic viewport height for mobile */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  /*
+    Layered background:
+    1. Soft radial glow at centre
+    2. Warm directional gradient
+  */
+  background:
+    radial-gradient(
+      ellipse 72% 60% at 50% 44%,
+      rgba(252, 232, 232, 0.6) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      158deg,
+      #FFFAF5  0%,
+      #FFF4F3 22%,
+      #FCE8E8 60%,
+      #F5D6D8 100%
+    );
+}
+
+/*
+  Subtle paper-grain texture overlay.
+  Cross-hatched at very low opacity — barely visible,
+  but adds an analogue warmth.
+*/
+.bl-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(166, 95, 112, 0.011) 2px,
+      rgba(166, 95, 112, 0.011) 3px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(166, 95, 112, 0.007) 2px,
+      rgba(166, 95, 112, 0.007) 3px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Ambient background glow ────────────────────────────────── */
+
+.bl-bg-glow {
+  position: absolute;
+  top:  50%;
+  left: 50%;
+  transform: translate(-50%, -58%);
+  width:  min(520px, 130vw);
+  height: min(520px, 130vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 214, 216, 0.52) 0%,
+    rgba(252, 232, 232, 0.22) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Main stage ─────────────────────────────────────────────── */
+
+/*
+  Vertically centred with a slight upward bias
+  so the composition breathes better.
+*/
+.bl-stage {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  /* Pull the composition above the absolute centre */
+  margin-top: -8vh;
+  /* Mobile safe area at the bottom */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── Ambient halo ring (behind the flower) ──────────────────── */
+
+.bl-glow-ring {
+  position: absolute;
+  width:  270px;
+  height: 270px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(217, 148, 160, 0.14) 0%,
+    rgba(217, 148, 160, 0.06) 50%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Ripple pulse ring ──────────────────────────────────────── */
+
+.bl-pulse {
+  position: absolute;
+  width:  210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 1px solid var(--color-rose);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Float wrapper ──────────────────────────────────────────── */
+
+/*
+  CSS handles the continuous organic float animation.
+  Motion handles entrance opacity/scale & bloom exit.
+  Keeping them separate avoids transform conflicts.
+*/
+.bl-float-wrap {
+  position: relative;
+  z-index: 2;
+  animation: bl-float 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.bl-float-wrap--stopped {
+  animation-play-state: paused;
+}
+
+@keyframes bl-float {
+  0%   { transform: translateY(0px)  rotate(-1.5deg); }
+  28%  { transform: translateY(-9px) rotate( 0deg);   }
+  62%  { transform: translateY(-5px) rotate( 1.5deg); }
+  100% { transform: translateY(0px)  rotate(-1.5deg); }
+}
+
+/* ── Flower button ──────────────────────────────────────────── */
+
+.bl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  /* Generous padding keeps the touch target comfortably large */
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: 50%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  /* On focus-visible (keyboard nav) show a subtle ring */
+}
+
+.bl-btn:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-blush-mid);
+}
+
+/* Hover: soft rose glow on the SVG */
+.bl-btn:hover .bl-svg {
+  filter: drop-shadow(0 0 14px rgba(217, 148, 160, 0.42));
+  transition: filter var(--duration-slow) var(--ease-smooth);
+}
+
+/* ── SVG flower ─────────────────────────────────────────────── */
+
+.bl-svg {
+  display: block;
+  transition: filter var(--duration-base) var(--ease-smooth);
+}
+
+/* ── "Touch the blossom" hint text ─────────────────────────── */
+
+.bl-hint {
+  font-family: var(--font-serif);
+  font-size:   var(--fs-sm);
+  font-style:  italic;
+  font-weight: var(--fw-light);
+  letter-spacing: 0.18em;
+  color:          var(--color-rose-muted);
+  text-align: center;
+  user-select: none;
+  pointer-events: none;
+  /* Keeps it crisp at small sizes */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Floating petal fragments ───────────────────────────────── */
+
+.bl-fp {
+  position: fixed;
+  /* Organic petal shape via border-radius */
+  border-radius: 50% 8% 50% 8% / 60% 8% 60% 8%;
+  pointer-events: none;
+  z-index: 30;
+  transform-origin: center center;
+  box-shadow: 0 1px 4px rgba(166, 95, 112, 0.1);
+}
+
+/* ── Full-screen reveal overlay ─────────────────────────────── */
+
+/*
+  A circle that expands from the flower's position and
+  covers the entire screen in a soft blush white.
+*/
+.bl-reveal {
+  position: fixed;
+  width:         100px;
+  height:        100px;
+  border-radius: 50%;
+  background:    var(--color-bg-primary);
+  pointer-events: none;
+  z-index: 50;
+  transform-origin: center center;
+}
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-float-wrap {
+    animation: none;
+  }
+}
+
+/* ── Responsive: mobile ─────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .bl-bg-glow {
+    width:  115vw;
+    height: 115vw;
+  }
+
+  .bl-stage {
+    margin-top: -6vh;
+  }
+
+  .bl-glow-ring {
+    width:  220px;
+    height: 220px;
+  }
+
+  .bl-pulse {
+    width:  175px;
+    height: 175px;
+  }
+}
+
+/* ── Responsive: tablet ─────────────────────────────────────── */
+
+@media (min-width: 481px) and (max-width: 1023px) {
+  .bl-stage {
+    margin-top: -6vh;
+  }
+}
+
+/* ── Responsive: desktop ────────────────────────────────────── */
+
+@media (min-width: 1024px) {
+  .bl-bg-glow {
+    width:  620px;
+    height: 620px;
+  }
+
+  .bl-stage {
+    margin-top: -6vh;
+  }
+
+  .bl-glow-ring {
+    width:  300px;
+    height: 300px;
+  }
+}

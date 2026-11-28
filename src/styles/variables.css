@@ -1,0 +1,146 @@
+/* ============================================================
+   VARIABLES.CSS — Design Tokens for "For Roobasree"
+   A premium romantic birthday website design system.
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     COLOR PALETTE
+  ---------------------------------------------------------- */
+
+  /* Backgrounds */
+  --color-bg-primary:       #FFF4F3;
+  --color-bg-secondary:     #FCE8E8;
+  --color-bg-warm-ivory:    #FFFAF5;
+  --color-white:            #FFFFFF;
+
+  /* Floral & Blush accents */
+  --color-blush-soft:       #F5D6D8;
+  --color-blush-mid:        #EDBBBD;
+  --color-rose:             #D994A0;
+  --color-rose-deep:        #A65F70;
+  --color-rose-muted:       #C4859A;
+
+  /* Text */
+  --color-text-primary:     #49383B;
+  --color-text-muted:       #987C80;
+  --color-text-faint:       #C4AAAD;
+  --color-text-on-dark:     #FFF4F3;
+
+  /* Borders & Dividers */
+  --color-border-soft:      #F0DCDC;
+  --color-border-rose:      #E8C0C4;
+  --color-border-faint:     #F7EAEA;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px 0 rgba(166, 95, 112, 0.06),
+                0 1px 2px -1px rgba(166, 95, 112, 0.04);
+  --shadow-md:  0 4px 16px -2px rgba(166, 95, 112, 0.10),
+                0 2px 6px -2px rgba(166, 95, 112, 0.06);
+  --shadow-lg:  0 12px 40px -6px rgba(166, 95, 112, 0.14),
+                0 4px 12px -4px rgba(166, 95, 112, 0.08);
+  --shadow-xl:  0 24px 64px -8px rgba(166, 95, 112, 0.18),
+                0 8px 24px -6px rgba(166, 95, 112, 0.10);
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY
+  ---------------------------------------------------------- */
+
+  /* Font Families */
+  --font-serif:       'Cormorant Garamond', Georgia, serif;
+  --font-sans:        'DM Sans', system-ui, sans-serif;
+  --font-script:      'Allura', cursive;
+
+  /* Font Sizes — fluid with clamp() */
+  --fs-xs:    clamp(0.688rem, 1.5vw, 0.75rem);     /* 11–12px  */
+  --fs-sm:    clamp(0.813rem, 2vw,   0.875rem);     /* 13–14px  */
+  --fs-base:  clamp(0.938rem, 2.5vw, 1rem);         /* 15–16px  */
+  --fs-md:    clamp(1rem,     2.5vw, 1.125rem);     /* 16–18px  */
+  --fs-lg:    clamp(1.125rem, 3vw,   1.25rem);      /* 18–20px  */
+  --fs-xl:    clamp(1.25rem,  3.5vw, 1.5rem);       /* 20–24px  */
+  --fs-2xl:   clamp(1.5rem,   4vw,   2rem);         /* 24–32px  */
+  --fs-3xl:   clamp(2rem,     5vw,   2.75rem);      /* 32–44px  */
+  --fs-4xl:   clamp(2.5rem,   6vw,   3.5rem);       /* 40–56px  */
+  --fs-5xl:   clamp(3rem,     8vw,   5rem);         /* 48–80px  */
+  --fs-script-sm:  clamp(1.5rem,  4vw, 2rem);
+  --fs-script-md:  clamp(2rem,    5vw, 3rem);
+  --fs-script-lg:  clamp(2.75rem, 7vw, 4.5rem);
+
+  /* Font Weights */
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+
+  /* Line Heights */
+  --lh-tight:   1.1;
+  --lh-snug:    1.3;
+  --lh-normal:  1.6;
+  --lh-relaxed: 1.8;
+
+  /* Letter Spacing */
+  --ls-tight:   -0.02em;
+  --ls-normal:   0;
+  --ls-wide:     0.04em;
+  --ls-wider:    0.08em;
+  --ls-widest:   0.16em;
+
+  /* ----------------------------------------------------------
+     SPACING SCALE
+  ---------------------------------------------------------- */
+  --space-1:    0.25rem;   /* 4px  */
+  --space-2:    0.5rem;    /* 8px  */
+  --space-3:    0.75rem;   /* 12px */
+  --space-4:    1rem;      /* 16px */
+  --space-5:    1.25rem;   /* 20px */
+  --space-6:    1.5rem;    /* 24px */
+  --space-8:    2rem;      /* 32px */
+  --space-10:   2.5rem;    /* 40px */
+  --space-12:   3rem;      /* 48px */
+  --space-16:   4rem;      /* 64px */
+  --space-20:   5rem;      /* 80px */
+  --space-24:   6rem;      /* 96px */
+
+  /* ----------------------------------------------------------
+     BORDER RADIUS
+  ---------------------------------------------------------- */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-full: 9999px;
+
+  /* ----------------------------------------------------------
+     TRANSITIONS & EASING
+  ---------------------------------------------------------- */
+  --ease-spring:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in-out:   cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+
+  --duration-fast:   150ms;
+  --duration-base:   280ms;
+  --duration-slow:   500ms;
+  --duration-slower: 800ms;
+
+  /* ----------------------------------------------------------
+     LAYOUT
+  ---------------------------------------------------------- */
+  --max-width-sm:  480px;
+  --max-width-md:  768px;
+  --max-width-lg:  1024px;
+  --max-width-xl:  1280px;
+  --page-padding-x: clamp(1rem, 5vw, 2.5rem);
+  --page-padding-y: clamp(2rem, 6vw, 4rem);
+
+  /* ----------------------------------------------------------
+     Z-INDEX SCALE
+  ---------------------------------------------------------- */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-top:     300;
+}

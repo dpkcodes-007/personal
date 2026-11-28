@@ -1,0 +1,310 @@
+/* ================================================================
+   CAKE CELEBRATION — Styles
+   Step 5 (Parts 2–5): Interactive blow-out & cake-cutting screen.
+================================================================ */
+
+.cc-root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse 75% 60% at 50% 42%,
+      rgba(255, 250, 245, 0.88) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      160deg,
+      #FFFAF5 0%,
+      #FFF4F3 36%,
+      #FCE8E8 76%,
+      #F5D6D8 100%
+    );
+}
+
+.cc-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(166, 95, 112, 0.011) 2px,
+      rgba(166, 95, 112, 0.011) 3px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(166, 95, 112, 0.007) 2px,
+      rgba(166, 95, 112, 0.007) 3px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cc-glow {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(600px, 140vw);
+  height: min(600px, 140vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(252, 232, 232, 0.55) 0%,
+    rgba(245, 214, 216, 0.2) 50%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Main Stage ─────────────────────────────────────────────── */
+
+.cc-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 620px;
+  min-height: 100dvh;
+  padding:
+    calc(clamp(1.25rem, 4vh, 2.5rem) + env(safe-area-inset-top, 0px))
+    clamp(1.25rem, 5vw, 2.5rem)
+    calc(clamp(1.25rem, 4vh, 2.5rem) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.2vh, 1.5rem);
+}
+
+/* ── Header / Prompts ───────────────────────────────────────── */
+
+.cc-header {
+  min-height: clamp(4.5rem, 12vh, 6rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cc-prompt-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cc-script-accent {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 5vw, 2.15rem);
+  color: var(--color-rose-deep);
+  line-height: 1.05;
+}
+
+.cc-wish-echo {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--color-rose-muted);
+  letter-spacing: 0.02em;
+}
+
+.cc-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 5.5vw, 2.5rem);
+  font-weight: var(--fw-light);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.cc-subheading {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-muted);
+  line-height: var(--lh-normal);
+}
+
+/* ── Interactive Cake Stage ─────────────────────────────────── */
+
+.cc-cake-section {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cc-cake-stage {
+  position: relative;
+  width: clamp(250px, 72vw, 355px);
+  max-height: 44dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cc-cake-stage--cuttable {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.cc-cake-svg {
+  width: 100%;
+  height: auto;
+  max-height: 44dvh;
+  overflow: visible;
+}
+
+.cc-drag-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* ── Actions & Buttons ──────────────────────────────────────── */
+
+.cc-actions {
+  min-height: 5.5rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cc-controls-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.cc-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.8rem 1.45rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.02em;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background var(--duration-base) var(--ease-smooth),
+    border-color var(--duration-base) var(--ease-smooth),
+    box-shadow var(--duration-base) var(--ease-smooth),
+    transform var(--duration-fast) var(--ease-smooth);
+}
+
+.cc-btn--primary {
+  background: rgba(255, 250, 245, 0.92);
+  border: 1px solid var(--color-border-rose);
+  box-shadow: var(--shadow-md);
+  color: var(--color-rose-deep);
+}
+
+.cc-btn--primary:hover:not(:disabled) {
+  background: var(--color-bg-warm-ivory);
+  border-color: var(--color-rose);
+  box-shadow: var(--shadow-lg);
+}
+
+.cc-btn--secondary {
+  background: rgba(252, 232, 232, 0.65);
+  border: 1px solid var(--color-border-soft);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-primary);
+}
+
+.cc-btn--secondary:hover:not(:disabled) {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-rose);
+}
+
+.cc-btn--listening {
+  background: var(--color-blush-soft);
+  border-color: var(--color-rose);
+  color: var(--color-rose-deep);
+  box-shadow: 0 0 0 4px rgba(217, 148, 160, 0.22);
+}
+
+.cc-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.cc-cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-rose-deep);
+}
+
+.cc-helper-note {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--color-text-faint);
+  text-align: center;
+  max-width: 38ch;
+  line-height: 1.45;
+}
+
+/* ── Celebration Burst ──────────────────────────────────────── */
+
+.cc-burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.cc-burst-petal {
+  position: fixed;
+  border-radius: 50% 8% 50% 8% / 60% 8% 60% 8%;
+  box-shadow: 0 1px 3px rgba(166, 95, 112, 0.12);
+}
+
+.cc-burst-confetti {
+  position: fixed;
+  border-radius: 2px;
+}
+
+@media (min-width: 768px) {
+  .cc-cake-stage {
+    width: clamp(310px, 38vw, 380px);
+    max-height: 48dvh;
+  }
+
+  .cc-cake-svg {
+    max-height: 48dvh;
+  }
+}

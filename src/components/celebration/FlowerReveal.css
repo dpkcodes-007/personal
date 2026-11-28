@@ -1,0 +1,326 @@
+/* ================================================================
+   FLOWER REVEAL — Styles
+   Step 4: Luxurious floral reveal screen. Mobile-first & editorial.
+================================================================ */
+
+.fr-root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse 75% 60% at 50% 35%,
+      rgba(255, 250, 245, 0.85) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      160deg,
+      #FFFAF5 0%,
+      #FFF4F3 38%,
+      #FCE8E8 78%,
+      #F5D6D8 100%
+    );
+}
+
+/* Subtle paper texture overlay */
+.fr-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(166, 95, 112, 0.011) 2px,
+      rgba(166, 95, 112, 0.011) 3px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(166, 95, 112, 0.007) 2px,
+      rgba(166, 95, 112, 0.007) 3px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Ambient lighting ───────────────────────────────────────── */
+
+.fr-bg-glow {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, 140vw);
+  height: min(640px, 140vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(252, 232, 232, 0.55) 0%,
+    rgba(245, 214, 216, 0.22) 48%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Floating petals ────────────────────────────────────────── */
+
+.fr-bg-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.fr-bg-petal {
+  position: absolute;
+  top: -24px;
+  border-radius: 50% 8% 50% 8% / 60% 8% 60% 8%;
+  background: linear-gradient(
+    135deg,
+    #F7D2DA 0%,
+    #E9A8B7 60%,
+    #DFA0B4 100%
+  );
+  animation: fr-petal-drift linear infinite;
+}
+
+@keyframes fr-petal-drift {
+  0% {
+    transform: translateY(-30px) rotate(0deg) translateX(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.32);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.28);
+  }
+  100% {
+    transform: translateY(100dvh) rotate(210deg) translateX(var(--petal-drift, 24px));
+    opacity: 0;
+  }
+}
+
+/* ── Transition petals on CTA click ─────────────────────────── */
+
+.fr-tx-petal {
+  position: fixed;
+  border-radius: 50% 8% 50% 8% / 60% 8% 60% 8%;
+  pointer-events: none;
+  z-index: 40;
+  transform-origin: center center;
+  box-shadow: 0 1px 4px rgba(166, 95, 112, 0.12);
+}
+
+/* ── Main stage ─────────────────────────────────────────────── */
+
+.fr-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1040px;
+  min-height: 100dvh;
+  padding:
+    calc(clamp(1rem, 3.5vh, 2.25rem) + env(safe-area-inset-top, 0px))
+    clamp(1.25rem, 5vw, 3rem)
+    calc(clamp(1.25rem, 4vh, 2.5rem) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vh, 1.5rem);
+}
+
+/* ── Bouquet section ────────────────────────────────────────── */
+
+.fr-bouquet-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.fr-bouquet-wrap {
+  width: clamp(235px, 64vw, 340px);
+  max-height: 44dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fr-bouquet-svg {
+  width: 100%;
+  height: auto;
+  max-height: 44dvh;
+  overflow: visible;
+}
+
+/* ── Copy & CTA section ─────────────────────────────────────── */
+
+.fr-copy-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 440px;
+  gap: clamp(0.5rem, 1.6vh, 0.875rem);
+}
+
+.fr-script-accent {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 5vw, 2.15rem);
+  color: var(--color-rose-deep);
+  line-height: 1.1;
+}
+
+.fr-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 5.5vw, 2.65rem);
+  font-weight: var(--fw-light);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.fr-subheading {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-muted);
+  max-width: 34ch;
+}
+
+/* ── Delicate CTA button ────────────────────────────────────── */
+
+.fr-cta-wrap {
+  margin-top: clamp(0.35rem, 1.5vh, 0.85rem);
+}
+
+.fr-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 250, 245, 0.88);
+  border: 1px solid var(--color-border-rose);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.02em;
+  color: var(--color-rose-deep);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background var(--duration-base) var(--ease-smooth),
+    border-color var(--duration-base) var(--ease-smooth),
+    box-shadow var(--duration-base) var(--ease-smooth);
+}
+
+.fr-cta-btn:hover:not(:disabled) {
+  background: var(--color-bg-warm-ivory);
+  border-color: var(--color-rose);
+  box-shadow: var(--shadow-lg);
+}
+
+.fr-cta-btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.fr-cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-rose-deep);
+}
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-bg-petal {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ── Small mobile screens (< 375px / short height) ──────────── */
+
+@media (max-height: 680px) and (max-width: 767px) {
+  .fr-bouquet-wrap {
+    width: clamp(205px, 56vw, 270px);
+    max-height: 39dvh;
+  }
+
+  .fr-bouquet-svg {
+    max-height: 39dvh;
+  }
+}
+
+/* ── Desktop editorial layout (>= 1024px) ───────────────────── */
+
+@media (min-width: 1024px) {
+  .fr-stage {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .fr-bouquet-section {
+    flex: 1 1 50%;
+    justify-content: flex-end;
+  }
+
+  .fr-bouquet-wrap {
+    width: clamp(360px, 36vw, 450px);
+    max-height: 76dvh;
+  }
+
+  .fr-bouquet-svg {
+    max-height: 76dvh;
+  }
+
+  .fr-copy-section {
+    flex: 1 1 50%;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1.15rem;
+  }
+
+  .fr-heading {
+    font-size: clamp(2.35rem, 3.6vw, 3.25rem);
+  }
+
+  .fr-subheading {
+    font-size: var(--fs-base);
+    max-width: 36ch;
+  }
+
+  .fr-cta-wrap {
+    margin-top: 0.75rem;
+  }
+
+  .fr-bg-glow {
+    width: 760px;
+    height: 760px;
+  }
+}

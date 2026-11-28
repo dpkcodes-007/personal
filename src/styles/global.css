@@ -1,0 +1,255 @@
+/* ============================================================
+   GLOBAL.CSS — Base Styles & Global Resets
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   GOOGLE FONTS IMPORT
+   Cormorant Garamond | DM Sans | Allura
+---------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+/* ----------------------------------------------------------
+   CSS RESET
+---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ----------------------------------------------------------
+   TYPOGRAPHY BASE STYLES
+---------------------------------------------------------- */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--color-text-primary);
+}
+
+h1 { font-size: var(--fs-5xl); }
+h2 { font-size: var(--fs-4xl); }
+h3 { font-size: var(--fs-3xl); }
+h4 { font-size: var(--fs-2xl); }
+h5 { font-size: var(--fs-xl); }
+h6 { font-size: var(--fs-lg); }
+
+p {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-muted);
+}
+
+.text-script {
+  font-family: var(--font-script);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-snug);
+}
+
+.text-serif {
+  font-family: var(--font-serif);
+}
+
+.text-sans {
+  font-family: var(--font-sans);
+}
+
+/* ----------------------------------------------------------
+   LAYOUT UTILITIES
+---------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--max-width-xl);
+  margin-inline: auto;
+  padding-inline: var(--page-padding-x);
+}
+
+.container--sm  { max-width: var(--max-width-sm); }
+.container--md  { max-width: var(--max-width-md); }
+
+.section-padding {
+  padding-block: var(--page-padding-y);
+}
+
+/* ----------------------------------------------------------
+   DECORATIVE UTILITIES
+---------------------------------------------------------- */
+
+/* Soft paper-like texture overlay */
+.paper-texture {
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(245, 214, 216, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(217, 148, 160, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(252, 232, 232, 0.2) 0%, transparent 55%);
+}
+
+/* Soft vignette for depth */
+.vignette {
+  background:
+    radial-gradient(ellipse at center, transparent 50%, rgba(73, 56, 59, 0.06) 100%);
+}
+
+/* Fine decorative rule */
+.decorative-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-faint);
+}
+
+.decorative-rule::before,
+.decorative-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-border-rose),
+    transparent
+  );
+}
+
+/* Soft card base */
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-6);
+}
+
+.card--blush {
+  background: linear-gradient(
+    135deg,
+    var(--color-bg-primary) 0%,
+    var(--color-bg-secondary) 100%
+  );
+}
+
+/* ----------------------------------------------------------
+   FOCUS STYLES — Accessibility
+---------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ----------------------------------------------------------
+   SCROLLBAR STYLING
+---------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-blush-mid);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-rose);
+}
+
+/* ----------------------------------------------------------
+   SELECTION COLOUR
+---------------------------------------------------------- */
+
+::selection {
+  background-color: var(--color-blush-soft);
+  color: var(--color-rose-deep);
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE HELPERS
+---------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .hide-mobile  { display: none !important; }
+}
+
+@media (min-width: 481px) {
+  .hide-desktop { display: none !important; }
+}

@@ -1,0 +1,302 @@
+/* ================================================================
+   FINAL SURPRISE — Styles
+   Step 8: Cinematic 3D WebGL sunrise beach ending.
+================================================================ */
+
+.fs-root {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #2D3642;
+}
+
+/* ── WebGL Canvas Container ─────────────────────────────────── */
+
+.fs-webgl-container {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.fs-webgl-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* High-craft atmospheric fallback when WebGL is unavailable */
+.fs-fallback-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 56%, rgba(255, 232, 186, 0.85) 0%, rgba(252, 214, 198, 0.35) 32%, transparent 62%),
+    linear-gradient(180deg, #8DA0BA 0%, #F5CBC4 46%, #FCE2CF 60%, #4E6B78 62%, #294552 84%, #6D5A52 100%);
+}
+
+/* Soft cinematic lens vignette & readability scrim */
+.fs-lens-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 48%, rgba(28, 22, 26, 0.14) 0%, rgba(20, 16, 22, 0.32) 100%);
+}
+
+/* ── Minimal Foreground Petals ──────────────────────────────── */
+
+.fs-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.fs-petal {
+  position: absolute;
+  top: -24px;
+  border-radius: 50% 8% 50% 8% / 60% 8% 60% 8%;
+  background: linear-gradient(135deg, #FCE4E9 0%, #E9A8B7 100%);
+  animation: fs-drift linear infinite;
+}
+
+.fs-petal--desktop-only {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .fs-petal--desktop-only {
+    display: block;
+  }
+}
+
+@keyframes fs-drift {
+  0% { transform: translateY(-30px) rotate(0deg) translateX(0px); opacity: 0; }
+  10% { opacity: var(--petal-opacity, 0.38); }
+  88% { opacity: var(--petal-opacity, 0.32); }
+  100% { transform: translateY(105dvh) rotate(200deg) translateX(var(--petal-drift, 18px)); opacity: 0; }
+}
+
+/* ── Top Bar (Return & Optional Music) ──────────────────────── */
+
+.fs-top-bar {
+  position: absolute;
+  top: calc(clamp(0.875rem, 3vh, 1.5rem) + env(safe-area-inset-top, 0px));
+  left: calc(clamp(0.875rem, 4vw, 1.75rem) + env(safe-area-inset-left, 0px));
+  right: calc(clamp(0.875rem, 4vw, 1.75rem) + env(safe-area-inset-right, 0px));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fs-top-btn,
+.fs-music-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 250, 245, 0.84);
+  border: 1px solid rgba(255, 250, 245, 0.9);
+  box-shadow: 0 4px 16px rgba(24, 18, 22, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--duration-fast) var(--ease-smooth),
+    color var(--duration-fast) var(--ease-smooth),
+    transform var(--duration-fast) var(--ease-smooth);
+}
+
+.fs-top-btn {
+  width: 44px;
+}
+
+.fs-music-btn {
+  padding: 0 1rem;
+}
+
+.fs-top-btn:hover,
+.fs-music-btn:hover {
+  background: #FFFAF5;
+  color: var(--color-rose-deep);
+}
+
+.fs-music-btn--playing {
+  background: rgba(252, 232, 232, 0.94);
+  color: var(--color-rose-deep);
+}
+
+/* ── Main Content ───────────────────────────────────────────── */
+
+.fs-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 620px;
+  padding:
+    calc(clamp(4.25rem, 11vh, 5.5rem) + env(safe-area-inset-top, 0px))
+    clamp(1.25rem, 5vw, 2.5rem)
+    calc(clamp(2rem, 6vh, 3.5rem) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(0.6rem, 1.8vh, 1.1rem);
+}
+
+.fs-lead-in {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3.8vw, 1.55rem);
+  font-weight: var(--fw-light);
+  font-style: italic;
+  color: #FFFAF5;
+  text-shadow: 0 2px 14px rgba(24, 18, 22, 0.45);
+}
+
+.fs-sub-lead {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: rgba(255, 250, 245, 0.94);
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 12px rgba(24, 18, 22, 0.48);
+}
+
+.fs-name-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: clamp(0.2rem, 1vh, 0.45rem);
+}
+
+.fs-script-accent {
+  font-family: var(--font-script);
+  font-size: clamp(1.55rem, 5vw, 2.15rem);
+  color: #FFEAEF;
+  line-height: 1.05;
+  text-shadow: 0 2px 12px rgba(24, 18, 22, 0.42);
+}
+
+.fs-name {
+  font-family: var(--font-serif);
+  font-size: clamp(2.85rem, 10vw, 4.75rem);
+  font-weight: var(--fw-light);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: #FFFAF5;
+  text-shadow: 0 4px 24px rgba(24, 18, 22, 0.48);
+}
+
+.fs-message-card {
+  width: 100%;
+  max-width: 520px;
+  padding: clamp(1.15rem, 3.5vw, 1.75rem) clamp(1.25rem, 4vw, 2rem);
+  background: rgba(255, 250, 245, 0.82);
+  border: 1px solid rgba(255, 250, 245, 0.92);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 18px 46px -12px rgba(24, 18, 22, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.fs-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 4.2vw, 1.85rem);
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+  color: var(--color-text-primary);
+}
+
+.fs-body {
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 2.4vw, 0.975rem);
+  line-height: 1.72;
+  color: var(--color-text-muted);
+}
+
+.fs-audio-note {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--color-rose-deep);
+  background: rgba(255, 250, 245, 0.9);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+}
+
+/* ── Replay Footer ──────────────────────────────────────────── */
+
+.fs-footer {
+  margin-top: clamp(0.45rem, 1.5vh, 0.9rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.fs-replay-prompt {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 3.2vw, 1.25rem);
+  font-style: italic;
+  color: #FFFAF5;
+  text-shadow: 0 2px 12px rgba(24, 18, 22, 0.5);
+}
+
+.fs-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.8rem 1.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 250, 245, 0.94);
+  border: 1px solid rgba(255, 250, 245, 1);
+  box-shadow: 0 8px 24px rgba(24, 18, 22, 0.22);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.02em;
+  color: var(--color-rose-deep);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background var(--duration-base) var(--ease-smooth),
+    box-shadow var(--duration-base) var(--ease-smooth);
+}
+
+.fs-replay-btn:hover:not(:disabled) {
+  background: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(24, 18, 22, 0.28);
+}
+
+.fs-replay-btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-petal {
+    animation: none;
+    display: none;
+  }
+}
