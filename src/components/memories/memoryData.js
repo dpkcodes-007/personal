@@ -34,8 +34,8 @@ export const MEMORY_ITEMS = [
     src: resolveMemoryImage('memory-01.jpg'),
     alt: 'Memory photograph 1',
     caption: '',
-    size: 'featured',
-    aspect: 'landscape',
+    size: 'standard',
+    aspect: 'portrait',
     rotate: -1.8,
   },
   {
@@ -64,8 +64,8 @@ export const MEMORY_ITEMS = [
     src: resolveMemoryImage('memory-04.jpg'),
     alt: 'Memory photograph 4',
     caption: '',
-    size: 'wide',
-    aspect: 'landscape',
+    size: 'standard',
+    aspect: 'portrait',
     rotate: 1.7,
   },
   {
@@ -74,9 +74,9 @@ export const MEMORY_ITEMS = [
     src: resolveMemoryImage('memory-05.jpg'),
     alt: 'Memory photograph 5',
     caption: '',
-    size: 'standard',
+    size: 'featured',
     aspect: 'landscape',
-    rotate: -2.0,
+    rotate: -1.5,
   },
   {
     id: 'memory-06',

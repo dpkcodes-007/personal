@@ -302,6 +302,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mg-polaroid:hover .mg-photo {
+  transform: scale(1.045);
 }
 
 /* Neutral Temporary Placeholder */

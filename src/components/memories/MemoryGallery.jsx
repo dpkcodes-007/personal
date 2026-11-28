@@ -65,16 +65,21 @@ function ScrapbookDecor() {
 ================================================================ */
 function MemoryCard({ item, index, onOpen, reduced }) {
   const isPlaceholder = !item.src
+  const entryDelay = reduced ? 0 : 0.45 + index * 0.28
+  const startTilt = index % 2 === 0 ? -5 : 5
 
   return (
     <motion.article
       className={`mg-card mg-card--${item.size}`}
-      initial={reduced ? { opacity: 1 } : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      initial={
+        reduced
+          ? { opacity: 1 }
+          : { opacity: 0, y: 40, scale: 0.9, rotate: startTilt, filter: 'blur(4px)' }
+      }
+      animate={{ opacity: 1, y: 0, scale: 1, rotate: 0, filter: 'blur(0px)' }}
       transition={{
-        duration: 0.7,
-        delay: Math.min((index % 3) * 0.1, 0.25),
+        duration: 0.85,
+        delay: entryDelay,
         ease: [0.16, 1, 0.3, 1],
       }}
     >
@@ -83,8 +88,9 @@ function MemoryCard({ item, index, onOpen, reduced }) {
         className="mg-polaroid"
         style={{ '--card-rotate': `${item.rotate}deg` }}
         onClick={() => onOpen(index)}
-        whileHover={reduced ? undefined : { y: -4, rotate: item.rotate * 0.4 }}
-        whileTap={reduced ? undefined : { scale: 0.98 }}
+        whileHover={reduced ? undefined : { y: -8, scale: 1.025, rotate: 0 }}
+        whileTap={reduced ? undefined : { scale: 0.97 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
         aria-label={
           isPlaceholder
             ? `Open photo placeholder ${index + 1}`
@@ -96,12 +102,15 @@ function MemoryCard({ item, index, onOpen, reduced }) {
 
         <div className={`mg-photo-frame mg-photo-frame--${item.aspect}`}>
           {item.src ? (
-            <img
+            <motion.img
               src={item.src}
               alt={item.alt || `Memory ${index + 1}`}
               loading="lazy"
               decoding="async"
               className="mg-photo"
+              initial={reduced ? undefined : { scale: 1.08 }}
+              animate={reduced ? undefined : { scale: 1 }}
+              transition={{ duration: 1.1, delay: entryDelay + 0.1, ease: [0.16, 1, 0.3, 1] }}
             />
           ) : (
             <div className="mg-placeholder">
@@ -374,7 +383,7 @@ export default function MemoryGallery({ onContinue }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
-            Our scrapbook
+            Just you
           </motion.span>
 
           <motion.h1
@@ -383,7 +392,7 @@ export default function MemoryGallery({ onContinue }) {
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.85, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
-            Little moments, forever memories.
+            My favourite view, in every frame.
           </motion.h1>
 
           <motion.p
@@ -392,7 +401,7 @@ export default function MemoryGallery({ onContinue }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
           >
-            Some moments are too beautiful to be forgotten.
+            Every smile of yours is a memory I want to keep.
           </motion.p>
         </header>
 

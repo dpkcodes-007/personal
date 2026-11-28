@@ -1,4 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="128" height="128">
-  <circle cx="50" cy="50" r="46" fill="#FAF8F5" stroke="#9C2A44" stroke-width="4" />
-  <path d="M 50 74 C 34 62, 25 48, 25 37 C 25 25, 36 21, 50 33 C 64 21, 75 25, 75 37 C 75 48, 66 62, 50 74 Z" fill="#9C2A44" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFAF5" />
+      <stop offset="100%" stop-color="#FCE8E8" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D99BA8" />
+      <stop offset="100%" stop-color="#A65F70" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="url(#ring)" stroke-width="2.5" />
+  <text
+    x="32"
+    y="41"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="28"
+    font-weight="500"
+    letter-spacing="1.5"
+    fill="#A65F70"
+  >DR</text>
 </svg>
